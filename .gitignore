@@ -1,1 +1,2 @@
-wechat/
+# Maintainer-only publication workspaces.
+.local/

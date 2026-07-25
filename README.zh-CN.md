@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/release/deep-grill-launch-cn-portrait.png" alt="deep-grill——让 Agent 先拷问自己" width="560">
+  <img src="./assets/deep-grill-launch-cn-portrait.png" alt="deep-grill——让 Agent 先拷问自己" width="560">
 </p>
 
 <h1 align="center">deep-grill</h1>
@@ -109,7 +109,7 @@ flowchart LR
 ## 该选哪一种拷问
 
 <p align="center">
-  <img src="./assets/release/deep-grill-comparison-cn-square.png" alt="经典拷问与 deep-grill 的中文对比" width="760">
+  <img src="./assets/deep-grill-comparison-cn-square.png" alt="经典拷问与 deep-grill 的中文对比" width="760">
 </p>
 
 | 答案主要在哪里 | 使用方式 | 交互模式 |

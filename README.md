@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/release/deep-grill-social-preview.png" alt="deep-grill — the agent grills itself first" width="100%">
+  <img src="./assets/deep-grill-social-preview.png" alt="deep-grill — the agent grills itself first" width="100%">
 </p>
 
 <h1 align="center">deep-grill</h1>
@@ -109,7 +109,7 @@ flowchart LR
 ## Choose the right grill
 
 <p align="center">
-  <img src="./assets/release/deep-grill-comparison-square.png" alt="Classic grilling compared with deep-grill" width="760">
+  <img src="./assets/deep-grill-comparison-square.png" alt="Classic grilling compared with deep-grill" width="760">
 </p>
 
 | Where the answers live | Use | Interaction pattern |
