@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Verify that both README excerpts exactly match the SKILL.md body."""
+"""Verify the public deep-grill contract and embedded README excerpts."""
 
+import hashlib
 from pathlib import Path
 import sys
 
@@ -8,6 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 START = "<!-- deep-grill-skill-body:start -->"
 END = "<!-- deep-grill-skill-body:end -->"
+UPSTREAM_SHA256 = "fa5c1e5ee76b1c8f1ae56101f52c9e239de75d5c578adc61227b92d10b7e52ef"
 
 
 def skill_body(path: Path) -> str:
@@ -43,8 +45,37 @@ def readme_excerpt(path: Path) -> str:
 
 
 def main() -> int:
-    expected = skill_body(ROOT / "SKILL.md")
+    skill_path = ROOT / "SKILL.md"
+    skill_text = skill_path.read_text(encoding="utf-8")
+    expected = skill_body(skill_path)
     failures = []
+
+    required = (
+        "discovery mode",
+        "audit mode",
+        "supported but gated behind another mode",
+        "confirmed Product Brief",
+        "continue in discovery mode instead of recommending another grilling skill",
+    )
+    rejected = (
+        "recommend `grilling`",
+        "hands that interview back to `grilling`",
+        "If a user-owned decision tree emerges, recommend",
+    )
+    for fragment in required:
+        if fragment not in skill_text:
+            failures.append(f"{skill_path}: missing required contract fragment {fragment!r}")
+    for fragment in rejected:
+        if fragment in skill_text:
+            failures.append(f"{skill_path}: contains retired contract fragment {fragment!r}")
+
+    upstream = ROOT / "references" / "grilling-upstream.md"
+    actual_sha256 = hashlib.sha256(upstream.read_bytes()).hexdigest()
+    if actual_sha256 != UPSTREAM_SHA256:
+        failures.append(
+            f"{upstream}: expected SHA-256 {UPSTREAM_SHA256}, got {actual_sha256}"
+        )
+
     for name in ("README.md", "README.zh-CN.md"):
         path = ROOT / name
         try:
@@ -60,7 +91,7 @@ def main() -> int:
         print("\n".join(failures), file=sys.stderr)
         return 1
 
-    print("README skill excerpts match SKILL.md")
+    print("deep-grill contract, provenance, and README excerpts are valid")
     return 0
 
 
