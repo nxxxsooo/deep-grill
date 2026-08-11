@@ -42,7 +42,7 @@ In the broader [`loop`](https://github.com/nxxxsooo/loop) workflow, `deep-grill`
 
 ## Native questions
 
-When the active client exposes a native question interface, deep-grill uses it. If that interface exists but is gated behind another client mode, deep-grill preserves the current frontier, asks you to switch modes, and waits. It falls back to numbered prose only when the client has no native question interface or you explicitly choose prose.
+When the active client exposes a native question interface and it is callable now, deep-grill uses it. When that interface is unavailable in the current mode, deep-grill immediately asks the same concise localized prose question, preserves the current frontier and recommendation, and continues from your ordinary reply. It also uses concise numbered prose when the client has no native question interface or you explicitly choose prose.
 
 ## Product Brief
 
@@ -81,13 +81,13 @@ This is the full [`SKILL.md`](./SKILL.md) body you install:
 >
 > ## Use Native Questions
 >
-> Before presenting the first user decision, determine from the active client's tool metadata whether its native question interface is callable now, supported but gated behind another mode, or unsupported.
+> Before presenting the first user decision, determine from the active client's tool metadata whether its native question interface is callable now, unavailable in the current mode, or unsupported.
 >
 > - If callable, use one native question call for the round and include as many frontier decisions as the tool supports.
-> - If mode-gated, do not present the decision in prose. Name the question-capable mode when the client identifies it, ask the user to switch and continue, then wait with the pending frontier intact.
-> - Use concise numbered prose only when the client has no native question interface or the user explicitly chooses prose.
+> - If unavailable in the current mode or unsupported, ask the same concise localized prose question immediately. Preserve the pending frontier and the recommended option, then continue from the ordinary reply.
+> - If the user explicitly chooses prose, keep the same frontier and recommendation structure in concise numbered prose.
 >
-> Each native question asks one decision, offers two or three mutually exclusive options, puts and marks the recommended option first, explains its main tradeoff in one sentence, and preserves free-form input. Do not repeat a successful native question call in Markdown.
+> Each native question and prose fallback asks one decision, offers two or three mutually exclusive options, puts and marks the recommended option first, explains its main tradeoff in one sentence, and preserves free-form input. Do not repeat a successful native question call in Markdown.
 >
 > ## Discovery Output
 >
@@ -105,11 +105,11 @@ This is the full [`SKILL.md`](./SKILL.md) body you install:
 > Residual risks:
 > ```
 >
-> Ask the user to confirm the brief through the native question interface under the same mode rules. The brief is ready for `deep-design` only after confirmation and when no root product decision remains open.
+> Ask the user to confirm the brief through the native question interface when callable; otherwise use the same concise localized prose fallback under the same mode rules. The brief is ready for `deep-design` only after confirmation and when no root product decision remains open.
 >
 > ## Audit Output
 >
-> Report the target, verdict, recommended revisions, supporting evidence, strongest objections, failure scenarios, evidence limits, residual risks, unresolved items, and unexamined scope. Keep one or two bounded user choices inside the audit using the same native question rules. If a decision tree emerges, continue in discovery mode instead of recommending another grilling skill.
+> Report the target, verdict, recommended revisions, supporting evidence, strongest objections, failure scenarios, evidence limits, residual risks, unresolved items, and unexamined scope. Keep one or two bounded user choices inside the audit using the same native question and prose fallback rules. If a decision tree emerges, continue in discovery mode instead of recommending another grilling skill.
 >
 > Do not implement or otherwise act on a Product Brief or verdict until the user confirms it or separately authorizes the next phase.
 >

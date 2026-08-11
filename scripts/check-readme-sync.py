@@ -53,7 +53,10 @@ def main() -> int:
     required = (
         "discovery mode",
         "audit mode",
-        "supported but gated behind another mode",
+        "unavailable in the current mode",
+        "same concise localized prose question immediately",
+        "pending frontier and the recommended option",
+        "continue from the ordinary reply",
         "confirmed Product Brief",
         "continue in discovery mode instead of recommending another grilling skill",
     )
@@ -61,6 +64,10 @@ def main() -> int:
         "recommend `grilling`",
         "hands that interview back to `grilling`",
         "If a user-owned decision tree emerges, recommend",
+        "supported but gated behind another mode",
+        "do not present the decision in prose",
+        "ask the user to switch and continue",
+        "wait with the pending frontier intact",
     )
     for fragment in required:
         if fragment not in skill_text:
