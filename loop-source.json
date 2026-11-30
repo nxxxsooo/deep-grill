@@ -1,0 +1,58 @@
+{
+  "files": {
+    ".gitignore": {
+      "mode": 420,
+      "sha256": "ffab2217597f74ad00120d24f671584046eacd8b76fde2e946941ec9966bb1bd"
+    },
+    "LICENSE": {
+      "mode": 420,
+      "sha256": "c3f1ee6aa30e2c4fece9f5e13cf9e1d00d0a6f060567c66603376ddb05d648c7"
+    },
+    "README.md": {
+      "mode": 420,
+      "sha256": "2f17a60d2bfccc18cdc66784c687fd2fd4c34c14ea22cb23a1187a597325da93"
+    },
+    "README.zh-CN.md": {
+      "mode": 420,
+      "sha256": "573a6c81581ce3204316e1c916108a97ca704b1f349863027affe361727d1562"
+    },
+    "SKILL.md": {
+      "mode": 420,
+      "sha256": "178f610db1b29d7607167e671f5855daf12bb4ecb8754ba0f11647ada7db3196"
+    },
+    "agents/openai.yaml": {
+      "mode": 420,
+      "sha256": "37b3321192560f71f7190de35acaa9be89e87620e80d0816142cce4655dc82a2"
+    },
+    "assets/deep-grill-comparison-cn-square.png": {
+      "mode": 420,
+      "sha256": "b4e0b70dd6db716fd8a62d9cb78922f9266c2b501f38f4b06e7b50ec76f5c736"
+    },
+    "assets/deep-grill-comparison-square.png": {
+      "mode": 420,
+      "sha256": "495bae700e6270f97789dfe9741a0bffc1c77452cdf2a3bb76b1e1ad139f1fc5"
+    },
+    "assets/deep-grill-launch-cn-portrait.png": {
+      "mode": 420,
+      "sha256": "5a90908d17f3dd14ee02262d70690ee301ff0cc590431765e779ba4971362e63"
+    },
+    "assets/deep-grill-social-preview.png": {
+      "mode": 420,
+      "sha256": "0bf4bf9835d21e865f98af64cd22c4c6fbd8949c6f65bb01b7eb6e22f284e415"
+    },
+    "logo.png": {
+      "mode": 420,
+      "sha256": "8765c6d23130225220bd4d215bae711f5b204f897a66fe6e2fda0a34941be9cc"
+    },
+    "logo.svg": {
+      "mode": 420,
+      "sha256": "fd0e108773201b147a8d4d7556294fe29d35509a96557a19e32905873e3ce7c6"
+    },
+    "scripts/check-readme-sync.py": {
+      "mode": 493,
+      "sha256": "c78586b58c96cd34e8e307206846f656813a8e02edcc9e8bd736767da76e0112"
+    }
+  },
+  "repository": "https://github.com/nxxxsooo/loop",
+  "source": "skills/deep-grill"
+}

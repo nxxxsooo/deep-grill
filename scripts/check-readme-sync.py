@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Verify the public deep-grill contract and embedded README excerpts."""
 
-import hashlib
 from pathlib import Path
 import sys
 
@@ -9,7 +8,6 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 START = "<!-- deep-grill-skill-body:start -->"
 END = "<!-- deep-grill-skill-body:end -->"
-UPSTREAM_SHA256 = "fa5c1e5ee76b1c8f1ae56101f52c9e239de75d5c578adc61227b92d10b7e52ef"
 
 
 def skill_body(path: Path) -> str:
@@ -53,12 +51,14 @@ def main() -> int:
     required = (
         "discovery mode",
         "audit mode",
-        "unavailable in the current mode",
-        "same concise localized prose question immediately",
-        "pending frontier and the recommended option",
+        "no question tool is available in the current mode, or the user prefers prose",
+        "ask the same choices immediately as concise localized numbered prose",
+        "never ask the user to switch modes just to answer",
+        "with the recommended option first and marked",
         "continue from the ordinary reply",
         "confirmed Product Brief",
-        "continue in discovery mode instead of recommending another grilling skill",
+        "continue in discovery mode within deep-grill",
+        "both modes are self-contained within deep-grill",
     )
     rejected = (
         "recommend `grilling`",
@@ -68,6 +68,8 @@ def main() -> int:
         "do not present the decision in prose",
         "ask the user to switch and continue",
         "wait with the pending frontier intact",
+        "grilling-upstream.md",
+        "name: grilling",
     )
     for fragment in required:
         if fragment not in skill_text:
@@ -76,12 +78,13 @@ def main() -> int:
         if fragment in skill_text:
             failures.append(f"{skill_path}: contains retired contract fragment {fragment!r}")
 
-    upstream = ROOT / "references" / "grilling-upstream.md"
-    actual_sha256 = hashlib.sha256(upstream.read_bytes()).hexdigest()
-    if actual_sha256 != UPSTREAM_SHA256:
-        failures.append(
-            f"{upstream}: expected SHA-256 {UPSTREAM_SHA256}, got {actual_sha256}"
-        )
+    if (ROOT / "references" / "grilling-upstream.md").exists():
+        failures.append("retired grilling source must not be bundled")
+
+    license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+    for fragment in ("Copyright (c) 2026 Mingjian Shao", "Permission is hereby granted", "THE SOFTWARE IS PROVIDED"):
+        if fragment not in license_text:
+            failures.append(f"required DG MIT license text missing: {fragment}")
 
     for name in ("README.md", "README.zh-CN.md"):
         path = ROOT / name
@@ -93,12 +96,16 @@ def main() -> int:
 
         if actual != expected:
             failures.append(f"{path}: embedded skill body differs from SKILL.md")
+        text = path.read_text(encoding="utf-8")
+        for link in ("https://github.com/nxxxsooo/loop", "https://github.com/nxxxsooo/loop/tree/main/skills/deep-grill"):
+            if link not in text:
+                failures.append(f"{path}: missing loop/source entry point {link}")
 
     if failures:
         print("\n".join(failures), file=sys.stderr)
         return 1
 
-    print("deep-grill contract, provenance, and README excerpts are valid")
+    print("deep-grill standalone contract, license, links, and README excerpts are valid")
     return 0
 
 

@@ -14,6 +14,8 @@
   一个由证据驱动的 Skill：既能把模糊想法变成产品简报，也能审查已经成形的方案。
 </p>
 
+**需要「想法 → 设计 → 实现」完整工作流？前往 [loop](https://github.com/nxxxsooo/loop)。** 本仓库只提供可独立安装、发布和更新的 DG。
+
 ## 一套方法，两种模式
 
 | 输入 | 模式 | 输出 |
@@ -21,7 +23,7 @@
 | 原始想法、意图不清或归用户所有的决策树 | 探索模式 | 已确认的 Product Brief |
 | 已成形的方案、设计、决定或隐含做法 | 审查模式 | 结论与修订建议 |
 
-两种模式共用同一套分支循环：调查事实、暴露当前决策前沿、反驳暂定答案，并持续到产物获得确认。不再需要调用第二个拷问 Skill。
+两种模式共用同一套分支循环：调查事实、暴露当前决策前沿、反驳暂定答案，并持续到产物获得确认。DG 自身包含完整方法，不依赖其他拷问 Skill。
 
 ## 快速开始
 
@@ -37,7 +39,7 @@ npx skills@latest add nxxxsooo/deep-grill --skill deep-grill -g -y
 
 ## 原生问题工具
 
-如果当前客户端提供原生问题界面，deep-grill 就使用它。如果工具存在但被客户端模式限制，deep-grill 会保留当前决策前沿，请你切换模式，然后等待。只有当客户端没有原生问题界面，或者你明确选择文字提问时，才使用编号文字问题。
+deep-grill 使用客户端的原生问题工具。当前模式没有问题工具，或你选择文字时，就用同语言的简洁编号列出相同选项，保留推荐项。普通回复即可继续，无需切换模式。
 
 ## Product Brief
 
@@ -58,7 +60,7 @@ npx skills@latest add nxxxsooo/deep-grill --skill deep-grill -g -y
 >
 > Use audit mode when the user supplies a formed plan, design, decision, or implied approach and wants autonomous pressure-testing, a verdict, or revisions. Its output is an audit verdict.
 >
-> If the mode is initially unclear, state and audit the smallest plausible approach. Switch to discovery mode only when continuing would invent a material user-owned decision. Discovery mode may use audit passes between question rounds; the modes share one tree rather than handing work to another grilling skill.
+> If the mode is initially unclear, state and audit the smallest plausible approach. Switch to discovery mode only when continuing would invent a material user-owned decision. Discovery mode may use audit passes between question rounds; both modes are self-contained within deep-grill.
 >
 > ## Keep The Session Active
 >
@@ -76,13 +78,9 @@ npx skills@latest add nxxxsooo/deep-grill --skill deep-grill -g -y
 >
 > ## Use Native Questions
 >
-> Before presenting the first user decision, determine from the active client's tool metadata whether its native question interface is callable now, unavailable in the current mode, or unsupported.
+> Ask each round through the client's native question tool, including as many frontier decisions as it supports. When no question tool is available in the current mode, or the user prefers prose, ask the same choices immediately as concise localized numbered prose and continue from the ordinary reply; never ask the user to switch modes just to answer.
 >
-> - If callable, use one native question call for the round and include as many frontier decisions as the tool supports.
-> - If unavailable in the current mode or unsupported, ask the same concise localized prose question immediately. Preserve the pending frontier and the recommended option, then continue from the ordinary reply.
-> - If the user explicitly chooses prose, keep the same frontier and recommendation structure in concise numbered prose.
->
-> Each native question and prose fallback asks one decision, offers two or three mutually exclusive options, puts and marks the recommended option first, explains its main tradeoff in one sentence, and preserves free-form input. Do not repeat a successful native question call in Markdown.
+> Each question asks one decision, offers two or three mutually exclusive options with the recommended option first and marked, explains its main tradeoff in one sentence, and allows free-form input. Do not repeat a native question in Markdown.
 >
 > ## Discovery Output
 >
@@ -100,15 +98,13 @@ npx skills@latest add nxxxsooo/deep-grill --skill deep-grill -g -y
 > Residual risks:
 > ```
 >
-> Ask the user to confirm the brief through the native question interface when callable; otherwise use the same concise localized prose fallback under the same mode rules. The brief is ready for `deep-design` only after confirmation and when no root product decision remains open.
+> Ask the user to confirm the brief under the same question rules. The brief is ready for `deep-design` only after confirmation and when no root product decision remains open.
 >
 > ## Audit Output
 >
-> Report the target, verdict, recommended revisions, supporting evidence, strongest objections, failure scenarios, evidence limits, residual risks, unresolved items, and unexamined scope. Keep one or two bounded user choices inside the audit using the same native question and prose fallback rules. If a decision tree emerges, continue in discovery mode instead of recommending another grilling skill.
+> Report the target, verdict, recommended revisions, supporting evidence, strongest objections, failure scenarios, evidence limits, residual risks, unresolved items, and unexamined scope. Keep one or two bounded user choices inside the audit under the same question rules. If a decision tree emerges, continue in discovery mode within deep-grill.
 >
 > Do not implement or otherwise act on a Product Brief or verdict until the user confirms it or separately authorizes the next phase.
->
-> The upstream interactive-grilling contract incorporated into discovery mode is preserved in [references/grilling-upstream.md](references/grilling-upstream.md).
 <!-- deep-grill-skill-body:end -->
 
 ## 更新
@@ -116,11 +112,15 @@ npx skills@latest add nxxxsooo/deep-grill --skill deep-grill -g -y
 已安装副本是快照。更新全局安装：
 
 ```bash
-npx skills@latest update deep-grill -g -y
+npx skills@latest add nxxxsooo/deep-grill --skill deep-grill -g -y
 ```
 
-## 归属与许可证
+这只刷新 DG。如果 DG 原本随 loop bundle 安装，请继续刷新 bundle，或明确切换到独立仓来源，不要同时维护同名 Skill 的两份安装。
 
-探索模式整合了 Matt Pocock 的 [`grilling`](https://github.com/mattpocock/skills/tree/8b36d4fb2635b3c21998dcd8144439c9e5ba7302/skills/productivity/grilling) 交互契约。未修改的上游源码与完整归属信息保存在 [`references/grilling-upstream.md`](./references/grilling-upstream.md)、[`NOTICE`](./NOTICE) 和 [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) 中。
+## 源码与维护
+
+唯一维护源码在 [`loop/skills/deep-grill`](https://github.com/nxxxsooo/loop/tree/main/skills/deep-grill)。本仓库由该目录导出，保留独立发布能力；DG 更新不必同时发布 loop。源码修改应提交到 loop，不再两边各改一份。流程见 [维护说明](https://github.com/nxxxsooo/loop/blob/main/docs/standalone-deep-grill.md)。
+
+## 许可证
 
 [MIT](./LICENSE)

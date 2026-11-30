@@ -13,7 +13,7 @@ Use discovery mode when the input is a raw idea, the user asks to be interviewed
 
 Use audit mode when the user supplies a formed plan, design, decision, or implied approach and wants autonomous pressure-testing, a verdict, or revisions. Its output is an audit verdict.
 
-If the mode is initially unclear, state and audit the smallest plausible approach. Switch to discovery mode only when continuing would invent a material user-owned decision. Discovery mode may use audit passes between question rounds; the modes share one tree rather than handing work to another grilling skill.
+If the mode is initially unclear, state and audit the smallest plausible approach. Switch to discovery mode only when continuing would invent a material user-owned decision. Discovery mode may use audit passes between question rounds; both modes are self-contained within deep-grill.
 
 ## Keep The Session Active
 
@@ -31,13 +31,9 @@ Ask the user only about frontier decisions that the agent cannot own. Recompute 
 
 ## Use Native Questions
 
-Before presenting the first user decision, determine from the active client's tool metadata whether its native question interface is callable now, unavailable in the current mode, or unsupported.
+Ask each round through the client's native question tool, including as many frontier decisions as it supports. When no question tool is available in the current mode, or the user prefers prose, ask the same choices immediately as concise localized numbered prose and continue from the ordinary reply; never ask the user to switch modes just to answer.
 
-- If callable, use one native question call for the round and include as many frontier decisions as the tool supports.
-- If unavailable in the current mode or unsupported, ask the same concise localized prose question immediately. Preserve the pending frontier and the recommended option, then continue from the ordinary reply.
-- If the user explicitly chooses prose, keep the same frontier and recommendation structure in concise numbered prose.
-
-Each native question and prose fallback asks one decision, offers two or three mutually exclusive options, puts and marks the recommended option first, explains its main tradeoff in one sentence, and preserves free-form input. Do not repeat a successful native question call in Markdown.
+Each question asks one decision, offers two or three mutually exclusive options with the recommended option first and marked, explains its main tradeoff in one sentence, and allows free-form input. Do not repeat a native question in Markdown.
 
 ## Discovery Output
 
@@ -55,12 +51,10 @@ Success scenarios:
 Residual risks:
 ```
 
-Ask the user to confirm the brief through the native question interface when callable; otherwise use the same concise localized prose fallback under the same mode rules. The brief is ready for `deep-design` only after confirmation and when no root product decision remains open.
+Ask the user to confirm the brief under the same question rules. The brief is ready for `deep-design` only after confirmation and when no root product decision remains open.
 
 ## Audit Output
 
-Report the target, verdict, recommended revisions, supporting evidence, strongest objections, failure scenarios, evidence limits, residual risks, unresolved items, and unexamined scope. Keep one or two bounded user choices inside the audit using the same native question and prose fallback rules. If a decision tree emerges, continue in discovery mode instead of recommending another grilling skill.
+Report the target, verdict, recommended revisions, supporting evidence, strongest objections, failure scenarios, evidence limits, residual risks, unresolved items, and unexamined scope. Keep one or two bounded user choices inside the audit under the same question rules. If a decision tree emerges, continue in discovery mode within deep-grill.
 
 Do not implement or otherwise act on a Product Brief or verdict until the user confirms it or separately authorizes the next phase.
-
-The upstream interactive-grilling contract incorporated into discovery mode is preserved in [references/grilling-upstream.md](references/grilling-upstream.md).
